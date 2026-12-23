@@ -1,4 +1,5 @@
 import os
+from datetime import datetime
 import allure
 import pytest
 from playwright.sync_api import Page
@@ -56,14 +57,16 @@ def pytest_runtest_makereport(item, call):
     if rep.when == "call" and rep.failed:
         page = item.funcargs.get("page")
         if page:
-            os.makedirs("screenshots", exist_ok=True)
-            safe_name = (
-                item.nodeid.replace("/", "_")
-                .replace("::", "_")
-                .replace("[", "_")
+            timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+            safe_test_name = (
+                item.name.replace("[", "_")
                 .replace("]", "")
+                .replace("/", "_")
+                .replace(":", "_")
             )
-            screenshot_path = f"screenshots/FAILED_{safe_name}.png"
+            folder = f"screenshots/{timestamp}_{safe_test_name}"
+            os.makedirs(folder, exist_ok=True)
+            screenshot_path = f"{folder}/FAILED_{safe_test_name}.png"
             page.screenshot(path=screenshot_path)
             allure.attach.file(
                 screenshot_path,

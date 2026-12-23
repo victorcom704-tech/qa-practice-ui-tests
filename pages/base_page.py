@@ -1,6 +1,8 @@
 import logging
 import allure
 from playwright.sync_api import Page
+from datetime import datetime
+import os
 
 logger = logging.getLogger(__name__)
 
@@ -22,6 +24,10 @@ class BasePage:
 
     @allure.step("Делаем скриншот: {name}")
     def make_screenshot(self, name: str):
-        path = f"screenshots/{name}.png"
+        timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        folder = f"screenshots/{timestamp}_{name}"
+        os.makedirs(folder, exist_ok=True)
+        path = f"{folder}/{name}.png"
         logger.info(f"Сохраняем скриншот: {path}")
         self.page.screenshot(path=path)
+        return path

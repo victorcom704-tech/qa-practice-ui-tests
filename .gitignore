@@ -2,4 +2,4 @@ __pycache__/
 .pytest_cache/
 logs/
 allure-results/
-screenshots/FAILED_*.png
+screenshots/
